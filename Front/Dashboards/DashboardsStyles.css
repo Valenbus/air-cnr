@@ -1,0 +1,37 @@
+/* CONTENIDO */
+
+.Contenido {
+    /* background-color: rgb(255, 255, 255); */
+    background-color: #f7f7f7;
+    max-height: max-content;
+    min-height: 100%;
+    padding: 30px;
+}
+
+.Dashboard-Content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    padding: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.Dashboard {
+    width: 700px;
+    height: 400px;
+    aspect-ratio: 4 / 3;
+    padding: 2rem;
+    border: 2px solid #512da8;
+    border-radius: 12px;
+    background-color: #f9f9ff;
+    box-shadow: 0 0 10px rgba(81, 45, 168, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}

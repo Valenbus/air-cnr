@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./indexStyles.css">
+    <link rel="icon" href="../Imagenes/Logo.png" type="image/jpeg">
+    <title>Inicio</title>
+</head>
+
+<body>
+    <div class="background-carousel">
+        <div class="carousel-track">
+            <div class="slide" style="background-image: url('../Imagenes/FondoInicio.jpg');"></div>
+            <div class="slide" style="background-image: url('../Imagenes/FondoInicio2.jpg');"></div>
+            <div class="slide" style="background-image: url('../Imagenes/FondoInicio3.jpg');"></div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="Cuerpo">
+        <div class="InicioContent">
+            <img src="../Imagenes/Logo.png" alt="Logo AIR CNR" width="150" height="150"
+                style="border: 1px solid black; border-radius: 100%;">
+            <h2>Te damos la bienvenida a nuestro sistema de gestion.</h2>
+            <h3>Este te permitira registrar nuevos alquileres y consultar aquellos que ya finalizaron.</h3>
+            <h3>Tambien podras registrar nuevos vehiculos y empleados.</h3>
+            <div>
+                <h2>Ingresa para continuar</h2>
+                <button id="btnIngresar" onclick="window.location.href='../Login/Login.html'">Ingresar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const track = document.querySelector('.carousel-track');
+        track.innerHTML += track.innerHTML; // duplica los slides para bucle infinito
+    </script>
+
+</body>
+
+</html>

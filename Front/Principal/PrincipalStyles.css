@@ -1,0 +1,96 @@
+/* CONTENIDO */
+
+.Contenido {
+    /* background-color: rgb(255, 255, 255); */
+    background-image: url(../Imagenes/ImagenSucursal.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    max-height: max-content;
+    min-height: 100%;
+    padding: 30px;
+}
+
+.TituloSucursal {
+    color: #733bf7;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    background-color: whitesmoke;
+    border-radius: 10%;
+    padding: 20px;
+    border: 2px solid black;
+}
+
+.InfoSucursal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    height: max-content;
+    padding: 20px;
+    justify-self: center;
+}
+
+.NavTarjetasDatos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.TarjetaPrincipal {
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 100px;
+    background-color: whitesmoke;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: #733bf7;
+    border: 2px solid black;
+}
+
+.Operaciones-Titulo {
+    color: #733bf7;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.Operaciones-Recientes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+    background-color: whitesmoke;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid black;
+    width: max-content;
+}
+
+.Operaciones-Tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.Operacion-Fila th,
+.Operacion-Fila td {
+  padding: 12px;
+  vertical-align: middle;
+  border: 1px solid #ccc;
+}
+
+.Operaciones-Content {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  margin-top: 10px;
+}

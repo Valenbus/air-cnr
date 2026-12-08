@@ -1,0 +1,256 @@
+* {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ENCABEZADO */
+
+.Encabezado {
+    width: 100%;
+    height: 40px;
+    background-color: whitesmoke;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px #512da8 solid;
+}
+
+.EmpresaLogo {
+    width: 165px;
+    color: #512da8;
+    font-size: 20px;
+    text-align: center;
+}
+
+.TituloPestaña {
+    width: calc(80% - 165px);
+    color: #512da8;
+    font-size: 20px;
+    text-align: left;
+    position: relative;
+    left: 70px;
+}
+
+.Logueo {
+    width: calc(20%);
+    color: #512da8;
+    font-size: 20px;
+    display: flex;
+    justify-content: right;
+    padding-right: 20px;
+}
+
+.Perfil {
+    background-color: white;
+    color: #4e34a7;
+    width: 40px;
+    height: 32px;
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #512da8;
+}
+
+/* MENU LATERAL */
+
+.MenuLateral {
+    /*background-color: #12224a;*/
+    background-color: whitesmoke;
+    width: 165px;
+    position: fixed;
+    top: 40px;
+    /* debajo del encabezado */
+    left: 0;
+    height: calc(100vh - 40px);
+    /* ajustado a la altura restante */
+    z-index: 1;
+    border: 1px solid #12224a;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.MenuLateral>a:hover {
+    color: #4e34a7;
+}
+
+.Opciones {
+    color: #2c1d4f;
+    font-size: 15px;
+    display: flex;
+    gap: 25px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 25px;
+}
+
+.Opciones-Content {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.Opciones-Content>a {
+    text-decoration: none;
+    color: #512da8;
+}
+
+.Opciones-Content>a:hover {
+    color: #1385f8;
+    cursor: pointer;
+}
+
+.Ajustes {
+    color: #2c1d4f;
+    font-size: 15px;
+    display: flex;
+    gap: 25px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 10px;
+}
+
+.Ajustes-Content {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.Ajustes-Content>a {
+    text-decoration: none;
+    color: #512da8;
+}
+
+.Ajustes-Content>a:hover {
+    color: #1385f8;
+    cursor: pointer;
+}
+
+/* CUERPO */
+
+.Cuerpo {
+    margin-top: 40px;
+    margin-left: 165px;
+    height: calc(100vh - 40px);
+    background-color: rgb(253, 253, 253);
+    width: calc(100% - 165px);
+}
+
+
+/* PIE PAGINA */
+
+.PiePagina {
+    background-color: whitesmoke;
+    border-top: 1px solid #12224a;
+    width: 100%;
+    height: max-content;
+    color: #3e11a8;
+    align-self: center;
+    justify-items: center;
+    font-size: 18px;
+}
+
+#imgReset {
+    font-size: 15px;
+    width: max-content;
+    height: max-content;
+    border-radius:
+        105%;
+    padding:
+        5px;
+    cursor: pointer;
+}
+
+.TarjetaPrincipal>a {
+    text-decoration: none;
+    color: #512da8;
+}
+
+.TarjetaPrincipal>a:hover {
+    color: #1385f8;
+    cursor: pointer;
+}
+
+.dialogInicio {
+    justify-self: center;
+    align-self: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 15px;
+}
+
+.dialogInicio-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.dialogInicio-content>button {
+    height: max-content;
+    padding: 5px;
+    background-color: #733bf7;
+    color: white;
+    width: max-content;
+    height: max-content;
+}
+
+.dialogInicio-content>button:hover {
+    background-color: #3c9af8;
+    color: white;
+    cursor: pointer;
+}
+
+.dialogConfigCuenta {
+    justify-self: center;
+    align-self: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 15px;
+}
+
+.dialogConfigCuenta-content {
+    color: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.dialogConfigCuenta-content-botones {
+    display: flex;
+    gap: 20px;
+}
+
+.dialogConfigCuenta-content-botones>button {
+    height: max-content;
+    padding: 5px;
+    background-color: #733bf7;
+    color: white;
+    width: max-content;
+    height: max-content;
+}
+
+.dialogConfigCuenta-content-botones>button:hover {
+    background-color: #3c9af8;
+    color: white;
+    cursor: pointer;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    /* opcional: para dar efecto visual de desactivado */
+}

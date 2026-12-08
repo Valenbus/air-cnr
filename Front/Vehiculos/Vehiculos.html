@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../GeneralStyles.css">
+    <link rel="stylesheet" href="./VehiculosStyles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="../Imagenes/Logo.png" type="image/jpeg">
+    <title>Vehiculos</title>
+</head>
+
+<body style="display: flex; flex-wrap: wrap;">
+    <header class="Encabezado">
+        <div class="EmpresaLogo">
+            AIR-CNR
+        </div>
+        <div class="TituloPestaña">
+
+        </div>
+        <div class="Logueo">
+            <div class="Perfil">
+
+            </div>
+        </div>
+    </header>
+    <aside class="MenuLateral">
+        <div class="Opciones">
+            - OPCIONES -
+            <div class="Opciones-Content">
+                <a href="../Principal/PaginaPrincipal.html">Menu Principal</a>
+                <a href="../Alquileres/Alquileres.html">Alquileres</a>
+                <a href="../Vehiculos/Vehiculos.html">Vehiculos</a>
+                <a href="../Clientes/Clientes.html">Clientes</a>
+                <a href="../Dashboards/Dashboards.html">Dashboards</a>
+            </div>
+        </div>
+        <hr style="color: white;">
+        <div class="Ajustes">
+            - AJUSTES -
+            <div class="Ajustes-Content">
+                <button onclick="window.location.reload()" style="border-radius: 100%;" title="Reiniciar Pagina">
+                    <div id="imgReset"><i class="fa-solid fa-rotate-right"></i></div>
+                </button>
+                <a onclick="document.getElementById('dialogConfigCuenta').showModal()" style="font-size: 25px;"
+                    title="Configurar Cuenta"><i class="fa-solid fa-gear"></i></a>
+                <dialog id="dialogConfigCuenta" class="dialogConfigCuenta">
+                    <form id="formConfigCuenta">
+                        <div class="dialogConfigCuenta-content">
+                            <h3 style="color: #733bf7;">Configurar Cuenta</h3>
+                            <div>
+                                <label>Nombre</label>
+                                <input id="textNombre" type="text" placeholder="Nombre Completo"
+                                    pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" required maxlength="50">
+                            </div>
+                            <div>
+                                <label>Legajo</label>
+                                <input id="textLegajo" type="text" placeholder="Legajo" pattern="\d{6}" required
+                                    maxlength="6">
+                            </div>
+                            <div>
+                                <label>Tipo Documento</label>
+                                <select id="cboxTipoDoc" style="width: 155px; text-align: center;">
+                                </select>
+                            </div>
+                            <div>
+                                <label>Documento</label>
+                                <input id="textDocumento" type="text" placeholder="Documento" required>
+                            </div>
+                            <div>
+                                <label>Usuario</label>
+                                <input id="textUsuario" type="text" placeholder="Usuario" required maxlength="25">
+                            </div>
+                            <div>
+                                <label>Contraseña</label>
+                                <input id="textPassword" type="password" placeholder="Contraseña" required
+                                    maxlength="20">
+                            </div>
+                            <div class="dialogConfigCuenta-content-botones">
+                                <button id="btnAceptarConfig" type="button">Aceptar</button>
+                                <button onclick="document.getElementById('dialogConfigCuenta').close()"
+                                    type="button">Cancelar</button>
+                            </div>
+                        </div>
+                    </form>
+                </dialog>
+                <a onclick="CerrarSesion()" style="font-size: 25px;" title="Cerrar Sesion"><i
+                        class="fa-solid fa-arrow-right-from-bracket"></i></a>
+                <a href="../quienes somos/Nosotros.html" title="Info Desarrolladores">Autoría <i
+                        class="fa-solid fa-circle-info"></i></a>
+            </div>
+        </div>
+    </aside>
+    <div class="Cuerpo">
+        <section class="Contenido">
+
+            <div class="SeccionVehiculos">
+
+                <h2 style="color: #733bf7;">Vehiculos de la Sucursal</h2>
+
+                <div id="listaVehiculos" class="ListaVehiculos">
+                    <h3 id="listaTitulo">Vehiculos Encontrados: 20</h3>
+                    <table id="tablaVehiculos" class="TablaVehiculos">
+                        <thead>
+                            <tr>
+                                <th>Nº</th>
+                                <th>Patente</th>
+                                <th>Modelo</th>
+                                <th>Valor $</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                                <th>Marca</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaVehiculos-content">
+                                
+                        </tbody>
+                    </table>
+                </div>
+                <div class="VehiculosBotones">
+                    <button type="button" id="btnAgregarVehiculo">Agregar</button>
+                    <button type="button" id="btnEditarVehiculo">Editar</button>
+                    <button type="button" id="btnEliminarVehiculo">Eliminar</button>
+                    <button type="button" id="btnMantenimientoVehiculo">Poner en Mantenimiento</button>
+                    <button type="button" id="btnQuitarMantenimiento">Quitar de Mantenimiento</button>
+                </div>
+            </div>
+
+            <div class="ModificarVehiculo">
+
+                <h3 id="tituloForm" style="color: #733bf7;">Nuevo Vehiculo</h3>
+
+                <form class="FormVehiculo">
+                    <div>
+                        <label>Patente</label>
+                        <input id="textPatente" type="text" placeholder="Patente" required maxlength="7">
+                    </div>
+                    <div>
+                        <label>Tipo de Vehiculo</label>
+                        <select id="cboxTipoVehiculo" style="width: 150px;" required></select>
+                    </div>
+                    <div>
+                        <label>Marca</label>
+                        <select id="cboxMarca" style="width: 150px;" required></select>
+                    </div>
+                    <div>
+                        <label>Modelo</label>
+                        <input id="textModelo" type="text" placeholder="Modelo" required maxlength="20"></input>
+                    </div>
+                    <div>
+                        <label>Valor Tasado</label>
+                        <input id="textValorTasado" type="number" placeholder="Precio" required maxlength="12">
+                    </div>
+                </form>
+                <div class="BotonesVehiculo">
+                    <button type="button" id="btnAceptarVehiculo">Aceptar</button>
+                    <button type="button" id="btnCancelarVehiculo">Cancelar</button>
+                    <button type="button" id="btnLimpiarVehiculo">Limpiar</button>
+                </div>
+            </div>
+
+        </section>
+        <footer class="PiePagina">
+            <p>© 2025 AIRCNR - Todos los derechos reservados</p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../GeneralScript.js"></script>
+    <script src="./VehiculosScript.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await CargarDatosEmpleado(); await CargarCombos(); await CargarVehiculos();
+            await AlternarControles(true);
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+/* CONTENIDO */
+
+.Contenido{
+    /* background-color: rgb(255, 255, 255); */
+    background-color: #ffffff;
+    max-height: max-content;
+    min-height: 100%;
+    padding: 30px;
+}
+
+
+.seccion-header {
+    display: flex;
+    flex-direction: column  ;
+    gap: 25px;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.seccion-header-botones {
+    display: flex;
+    gap: 15px;
+}   
+
+.seccion-header-botones > button {
+    height: max-content;
+    padding: 5px;
+    background-color: #733bf7;
+    color: white;
+}
+
+.seccion-header-botones > button:hover {
+    background-color: #3c9af8;
+    color: white;
+}
+
+.Form-Cliente-Content{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    padding: 20px;
+}
+
+.Cliente-Item{
+    display: flex;
+    gap: 20px;
+}
+
+.Cliente-Botones{
+    display: flex;
+    gap: 15px;
+}
+
+.Cliente-Botones > button {
+    height: max-content;
+    padding: 5px;
+    background-color: #733bf7;
+    color: white;
+}
+
+.Cliente-Botones > button:hover {
+    background-color: #3c9af8;
+    color: white;
+}
+
+.DialogoCliente {
+  padding: 2rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #8f5fff;
+  color: #f0f0f0;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  width: 400px;
+  align-self: center;
+  justify-self: center;
+}
+
+.DialogoCliente > button {
+    height: max-content;
+    padding: 5px;
+    background-color: #ffffff;
+    color: #733bf7;
+    font-size: 15px;
+}

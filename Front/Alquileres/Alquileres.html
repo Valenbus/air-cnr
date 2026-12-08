@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../GeneralStyles.css">
+    <link rel="stylesheet" href="./AlquileresStyles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="../Imagenes/Logo.png" type="image/jpeg">
+    <title>Alquileres</title>
+</head>
+
+<body style="display: flex; flex-wrap: wrap;">
+    <header class="Encabezado">
+        <div class="EmpresaLogo">
+            AIR-CNR
+        </div>
+        <div class="TituloPestaña">
+
+        </div>
+        <div class="Logueo">
+            <div class="Perfil">
+
+            </div>
+        </div>
+    </header>
+    <aside class="MenuLateral">
+        <div class="Opciones">
+            - OPCIONES -
+            <div class="Opciones-Content">
+                <a href="../Principal/PaginaPrincipal.html">Menu Principal</a>
+                <a href="../Alquileres/Alquileres.html">Alquileres</a>
+                <a href="../Vehiculos/Vehiculos.html">Vehiculos</a>
+                <a href="../Clientes/Clientes.html">Clientes</a>
+                <a href="../Dashboards/Dashboards.html">Dashboards</a>
+            </div>
+        </div>
+        <hr style="color: white;">
+        <div class="Ajustes">
+            - AJUSTES -
+            <div class="Ajustes-Content">
+                <button onclick="window.location.reload()" style="border-radius: 100%;" title="Reiniciar Pagina">
+                    <div id="imgReset"><i class="fa-solid fa-rotate-right"></i></div>
+                </button>
+                <a onclick="document.getElementById('dialogConfigCuenta').showModal()" style="font-size: 25px;"
+                    title="Configurar Cuenta"><i class="fa-solid fa-gear"></i></a>
+                <dialog id="dialogConfigCuenta" class="dialogConfigCuenta">
+                    <form id="formConfigCuenta">
+                        <div class="dialogConfigCuenta-content">
+                            <h3 style="color: #733bf7;">Configurar Cuenta</h3>
+                            <div>
+                                <label>Nombre</label>
+                                <input id="textNombre" type="text" placeholder="Nombre Completo"
+                                    pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" required maxlength="50">
+                            </div>
+                            <div>
+                                <label>Legajo</label>
+                                <input id="textLegajo" type="text" placeholder="Legajo" pattern="\d{6}" required
+                                    maxlength="6">
+                            </div>
+                            <div>
+                                <label>Tipo Documento</label>
+                                <select id="cboxTipoDoc" style="width: 155px; text-align: center;">
+                                </select>
+                            </div>
+                            <div>
+                                <label>Documento</label>
+                                <input id="textDocumento" type="text" placeholder="Documento" required>
+                            </div>
+                            <div>
+                                <label>Usuario</label>
+                                <input id="textUsuario" type="text" placeholder="Usuario" required maxlength="25">
+                            </div>
+                            <div>
+                                <label>Contraseña</label>
+                                <input id="textPassword" type="password" placeholder="Contraseña" required
+                                    maxlength="20">
+                            </div>
+                            <div class="dialogConfigCuenta-content-botones">
+                                <button id="btnAceptarConfig" type="button">Aceptar</button>
+                                <button onclick="document.getElementById('dialogConfigCuenta').close()"
+                                    type="button">Cancelar</button>
+                            </div>
+                        </div>
+                    </form>
+                </dialog>
+                <a onclick="CerrarSesion()" style="font-size: 25px;" title="Cerrar Sesion"><i
+                        class="fa-solid fa-arrow-right-from-bracket"></i></a>
+                <a href="../quienes somos/Nosotros.html" title="Info Desarrolladores">Autoría <i
+                        class="fa-solid fa-circle-info"></i></a>
+            </div>
+        </div>
+    </aside>
+    <div class="Cuerpo">
+        <section class="Contenido">
+            <div class="Alquileres">
+                <h2 style="color: #733bf7;">Alquileres</h2>
+                <h4 id="tituloCantidadAlquileres">Alquileres Totales: 0</h4>
+                <div class="Alquileres-Content">
+                    <form class="Alquileres-Botones">
+                        <label>Documento Cliente</label>
+                        <input type="text" id="textDocFiltro" required>
+                        <label>Estado</label>
+                        <select id="cboxEstadoFiltro" style="width: 150px;"></select>
+                        <button type="button" id="btnBuscarAlquiler">Buscar</button>
+                        <button type="button" id="btnNuevoAlquiler">Nuevo Alquiler</button>
+                    </form>
+                    <table class="Alquileres-Tabla">
+                        <tr class="Alquileres-Fila">
+                            <th>ID</th>
+                            <th>Monto</th>
+                            <th>Fec_Inicio</th>
+                            <th>Fec_Fin</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                            <th>Vehiculo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <hr style="margin-top: 50px; margin-bottom: 50px;">
+
+            <div class="Modificar-Alquiler">
+                <h2 style="color: #733bf7;" id="Nuevo-Alquiler-Title">Nuevo Alquiler</h2>
+                <form class="Formulario-Alquiler">
+                    <div class="Datos-Cliente">
+                        <h3>Datos Cliente</h3>
+                        <div class="Cargar-Cliente">
+                            <h4>Cargar Cliente Existente</h4>
+                            <input type="text" placeholder="Documento" id="textCargarCliente">
+                            <button type="button" id="btnCargarCliente">Cargar Datos</button>
+                        </div>
+                        <div class="Datos-Cliente-Content">
+                            <div class="Cliente-Item">
+                                <label>Nombre:</label>
+                                <input type="text" placeholder="Nombre" id="textNombreCliente" required
+                                    pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+">
+                            </div>
+                            <div class="Cliente-Item">
+                                <label>Documento:</label>
+                                <input type="text" placeholder="Documento" id="textDocumentoCliente" required>
+                            </div>
+                            <div class="Cliente-Item">
+                                <label>Tipo Documento:</label>
+                                <select id="cboxTipoDocumento" style="width: 150px;" required></select>
+                            </div>
+                            <div class="Cliente-Item">
+                                <label>Correo Electronico</label>
+                                <input type="email" placeholder="Correo Electronico" id="textCorreoCliente" required>
+                            </div>
+                            <div class="Cliente-Item">
+                                <label>Telefono</label>
+                                <input type="tel" placeholder="Telefono" id="textTelefonoCliente"
+                                    pattern="^\+?[0-9]{1,4}[\s\-]?[0-9]{2,4}[\s\-]?[0-9]{3,6}$" maxlength="16" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Datos-Alquiler">
+                        <h3>Datos Alquiler</h3>
+                        <div class="Datos-Alquiler-Content">
+                            <label>Fecha Inicio</label>
+                            <input type="datetime-local" id="dateTimeInicioAlquiler" required>
+                            <label>Fecha Fin</label>
+                            <input type="datetime-local" id="dateTimeFinAlquiler" required>
+                        </div>
+                    </div>
+                    <div class="Datos-Vehiculo">
+                        <h3 style="width: 50%;">Datos Vehiculo</h3>
+                        <br>
+                        <div style="display: flex;">
+                            <div class="Datos-Vehiculo-Content">
+                                <div class="Vehiculo-Item">
+                                    <label>Patente</label>
+                                    <input id="textPatenteVehiculo" type="text" readonly required>
+                                </div>
+                                <div>
+                                    <label>Tipo Vehiculo</label>
+                                    <select id="cboxTipoVehiculo" disabled style="width: 150px;"></select>
+                                </div>
+                                <div>
+                                    <label>Marca</label>
+                                    <select id="cboxMarcaVehiculo" disabled style="width: 150px;"></select>
+                                </div>
+                                <div>
+                                    <label>Modelo</label>
+                                    <input id="textModeloVehiculo" type="text" readonly required>
+                                </div>
+                                <div>
+                                    <label>Valor Tasado</label>
+                                    <input id="textValorTasadoVehiculo" type="number" readonly required>
+                                </div>
+                            </div>
+
+                            <div id="listaVehiculos" class="Lista-Vehiculos">
+                                <h3 id="listaTitulo">Vehiculos Disponibles: 20</h3>
+                                <table id="tablaVehiculos" class="TablaVehiculos">
+                                    <thead>
+                                        <tr>
+                                            <th>Nº</th>
+                                            <th>Patente</th>
+                                            <th>Modelo</th>
+                                            <th>Valor $</th>
+                                            <th>Tipo</th>
+                                            <th>Estado</th>
+                                            <th>Marca</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tablaVehiculos-content">
+
+                                    </tbody>
+                                </table>
+                            </div>                     
+                        </div>
+                    </div>
+                </form>
+                <div class="Alquiler-Botones">
+                    <button type="submit" id="btnConfirmarAlquiler">Generar Alquiler</button>
+                    <button type="submit" id="btnCancelarAlquiler">Cancelar</button>
+                </div>
+            </div>
+        </section>
+        <footer class="PiePagina">
+            <p>© 2025 AIRCNR - Todos los derechos reservados</p>
+        </footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../GeneralScript.js"></script>
+    <script src="./AlquileresScript.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await AlternarControles(false)
+            await CargarDatosEmpleado(); await CargarEstados();
+            await CargarCombos();
+            document.querySelector(".Modificar-Alquiler").style.display = "none";
+            const select = document.getElementById("cboxTipoDocumento");
+            const tipoSeleccionado = select.options[select.selectedIndex].text;
+            ajustarValidacionDocumento(tipoSeleccionado);
+        })
+    </script>
+</body>
+
+</html>

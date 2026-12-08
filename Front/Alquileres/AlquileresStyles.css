@@ -1,0 +1,223 @@
+/* CONTENIDO */
+
+.Contenido {
+    background-color: #ffffff;
+    max-height: max-content;
+    min-height: 100%;
+    padding: 30px;
+}
+
+.Alquileres {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.Alquileres-Content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 105%;
+}
+
+.Alquileres-Botones {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    align-self: center;
+    width: max-content;
+}
+
+.Alquileres-Busqueda {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    align-self: center;
+    width: max-content;
+}
+
+.Alquileres-Botones>button {
+    font-size: 14px;
+    width: max-content;
+    height: max-content;
+    padding: 10px;
+    background-color: #733bf7;
+    color: white;
+}
+
+.Alquileres-Botones>button:hover {
+    background-color: #3c9af8;
+    color: white;
+}
+
+.Alquileres-Tabla {
+    align-self: center;
+    border: 1px solid #5915f8;
+    padding: 15px;
+}
+
+.Alquileres-Fila {
+    text-align: center;
+    border-bottom: 1px solid black;
+}
+
+
+.Alquileres-Fila th,
+.Alquileres-Fila td {
+    padding: 5px 10px;
+    /* arriba/abajo 10px, izquierda/derecha 15px */
+    border-bottom: 1px solid black;
+}
+
+.Modificar-Alquiler {
+    display: flex;
+    flex-direction: column;
+    gap: 20px
+}
+
+.Formulario-Alquiler {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.Datos-Cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid black;
+    padding: 20px;
+}
+
+.Cargar-Cliente {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #2c185b;
+    width: max-content;
+    padding: 10px;
+    align-self: center;
+}
+
+.Cargar-Cliente>button {
+    height: max-content;
+    padding: 2px;
+    background-color: #733bf7;
+    color: white;
+}
+
+.Cargar-Cliente>button:hover {
+    background-color: #3c9af8;
+    color: white;
+}
+
+.Datos-Cliente-Content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.Cliente-Item {
+    display: flex;
+    gap: 5px;
+    height: max-content;
+}
+
+.Datos-Alquiler {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid black;
+    padding: 20px;
+}
+
+.Datos-Alquiler-Content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.Datos-Vehiculo {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid black;
+    padding: 20px;
+}
+
+.Datos-Vehiculo-Content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    flex-wrap: wrap;
+    align-items: initial;
+    justify-content: center;
+    text-align: left;
+    width: 50%;
+}
+
+.Lista-Vehiculos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid black;
+    padding: 20px;
+    min-width: 650px;
+    align-items: center;
+    overflow: hidden;
+    max-height: 290px;
+    overflow: auto;
+}
+
+.TablaVehiculos {
+    padding: 10px;
+    border: 1px solid black;
+    height: 100%;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.TablaVehiculos th,
+.TablaVehiculos td {
+    padding: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.Alquiler-Botones {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.Lista-Vehiculos>button {
+    height: max-content;
+    padding: 5px;
+    background-color: #733bf7;
+    color: white;
+}
+
+.Lista-Vehiculos>button:hover {
+    background-color: #3c9af8;
+    color: white;
+}
+
+.Alquiler-Botones>button {
+    font-size: 15px;
+    height: max-content;
+    padding: 8px;
+    background-color: #733bf7;
+    color: white;
+}
+
+.Alquiler-Botones>button:hover {
+    background-color: #3c9af8;
+    color: white;
+}
